@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+option csharp_namespace = "IpcDemo";
+
+package ipc;
+
+service IpcService {
+  rpc MsgExchange (MsgRequest) returns (MsgReply);
+}
+
+message MsgRequest {
+  string name = 1;
+  double temperature = 2;
+  string location = 3;
+}
+
+message MsgReply {
+  string message = 1;
+  int32 status = 2;
+}
