@@ -2,14 +2,7 @@ using System.Threading.Tasks;
 using Grpc.Core;
 using IpcDemo;
 
-public enum CommandType
-{
-    ReadValue = 1,
-    SetValue = 2,
 
-    IncreaseValue = 3,
-    DecreaseValue = 4
-}
 
 public class IpcServiceImpl : IpcService.IpcServiceBase
 {
@@ -22,7 +15,7 @@ public class IpcServiceImpl : IpcService.IpcServiceBase
 
         switch (request.Command)
         {
-            case (int)CommandType.ReadValue:
+            case CommandType.ReadValue:
                 return Task.FromResult(new MsgReply
                 {
                     Message = $"Current value: {_setpoint}",
@@ -30,7 +23,7 @@ public class IpcServiceImpl : IpcService.IpcServiceBase
                     Value = _setpoint
                 });
 
-            case (int)CommandType.SetValue:
+            case CommandType.SetValue:
                 _setpoint = request.Value;
                 return Task.FromResult(new MsgReply
                 {
@@ -39,7 +32,7 @@ public class IpcServiceImpl : IpcService.IpcServiceBase
                     Value = _setpoint
                 });
 
-            case (int)CommandType.IncreaseValue:
+            case CommandType.IncreaseValue:
                 _setpoint += request.Value;
                 return Task.FromResult(new MsgReply
                 {
@@ -48,7 +41,7 @@ public class IpcServiceImpl : IpcService.IpcServiceBase
                     Value = _setpoint
                 });
 
-            case (int)CommandType.DecreaseValue:
+            case CommandType.DecreaseValue:
                 _setpoint -= request.Value;
                 return Task.FromResult(new MsgReply
                 {

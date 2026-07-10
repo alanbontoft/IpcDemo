@@ -8,8 +8,16 @@ service IpcService {
   rpc Execute (MsgRequest) returns (MsgReply);
 }
 
+enum CommandType
+{
+    ReadValue = 0;
+    SetValue = 1;
+    IncreaseValue = 2;
+    DecreaseValue = 3;
+}
+
 message MsgRequest {
-  int32 command = 1;
+  CommandType command = 1;
   double value = 2;
 }
 

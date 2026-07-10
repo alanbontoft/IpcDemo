@@ -16,7 +16,7 @@ class Program
             return;
         }
 
-        var command = Int32.Parse(args[0]);
+        var command = (IpcDemo.CommandType)Int32.Parse(args[0]);
         var value = double.Parse(args[1]);
 
         var channel = new Channel(Target, ChannelCredentials.Insecure);
