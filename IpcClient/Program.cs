@@ -9,17 +9,26 @@ class Program
     {
         const string Target = "localhost:50051";
 
+        if (args.Length < 2)
+        {
+            Console.WriteLine("Usage: IpcClient [command] [value]");
+            Console.WriteLine("Example: IpcClient 1 20.0");
+            return;
+        }
+
+        var command = Int32.Parse(args[0]);
+        var value = double.Parse(args[1]);
+
         var channel = new Channel(Target, ChannelCredentials.Insecure);
         var client = new IpcService.IpcServiceClient(channel);
 
-        var reply = await client.MsgExchangeAsync(new MsgRequest
+        var reply = await client.ExecuteAsync(new MsgRequest
         {
-            Name = "Hello from the client",
-            Temperature = 25.0,
-            Location = "Plant Room"
+            Command = command,
+            Value = value,
         });
 
-        Console.WriteLine($"Reply from server: {reply.Message}, Status: {reply.Status}");
+        Console.WriteLine($"Reply from server: {reply.Message}, Status: {reply.Status}, Value: {reply.Value}");
 
         await channel.ShutdownAsync();
     }

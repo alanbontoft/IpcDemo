@@ -5,16 +5,16 @@ option csharp_namespace = "IpcDemo";
 package ipc;
 
 service IpcService {
-  rpc MsgExchange (MsgRequest) returns (MsgReply);
+  rpc Execute (MsgRequest) returns (MsgReply);
 }
 
 message MsgRequest {
-  string name = 1;
-  double temperature = 2;
-  string location = 3;
+  int32 command = 1;
+  double value = 2;
 }
 
 message MsgReply {
   string message = 1;
   int32 status = 2;
+  double value = 3;
 }
