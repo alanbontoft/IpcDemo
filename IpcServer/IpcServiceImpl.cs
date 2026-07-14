@@ -11,7 +11,7 @@ public class IpcServiceImpl : IpcService.IpcServiceBase
 
     public override Task<MsgReply> Execute(MsgRequest request, ServerCallContext context)
     {
-        Console.WriteLine($"Received from client: {request.Command}, Value: {request.Value}");
+        Console.WriteLine($"Received from client: {request.Command}, Value: {request.Value}, Data Size: {request.Data.Count}");
 
         switch (request.Command)
         {

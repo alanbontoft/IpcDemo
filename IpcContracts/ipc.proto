@@ -19,6 +19,7 @@ enum CommandType
 message MsgRequest {
   CommandType command = 1;
   double value = 2;
+  repeated int32 data = 3; /* array data */
 }
 
 message MsgReply {
